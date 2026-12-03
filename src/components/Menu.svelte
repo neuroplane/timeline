@@ -9,14 +9,9 @@
             <Button color="primary" on:click={handleSplitGroupClick} size="xs">Разъединить группу</Button>
         </div>
         <hr/>
-    {:else if allowCombine}
+    {:else if allowCombine && (selectedSlotsSameType || selectedType)}
         <div class="py-2 px-3">
-            {#if selectedSlotsSameType || selectedType}
-                <Checkbox bind:checked={combineToGroup}>Объединить в группу</Checkbox>
-            {:else}
-                У выбранных слотов разные типы, для объединения выбертите тип
-            {/if}
-
+            <Checkbox bind:checked={combineToGroup}>Объединить в группу</Checkbox>
         </div>
         <hr/>
     {/if}
@@ -38,11 +33,6 @@
 
         </div>
         <hr/>
-    {/if}
-    {#if selectedHasDifferentTags}
-        <div class="py-2 px-3">
-            У выбранных слотов разные теги, выберите общие:
-        </div>
     {/if}
     {#if zone.tags.length > 0}
         <div class="py-2 px-3">

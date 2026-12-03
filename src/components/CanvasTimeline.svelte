@@ -23,7 +23,7 @@
          style="position:fixed; inset:0; background:rgba(0,0,0,0.15); z-index:40"></div>
   {/if}
 
-  <div bind:this={menuEl} style="position:fixed; z-index:50; left:{menuPosition.x}px; top:{menuPosition.y}px;">
+  <div bind:this={menuEl} style="position:fixed; z-index:50; left:{menuPosition.x}px; top:{menuPosition.y}px; max-height:calc(100vh - 24px); overflow-y:auto;">
     <Menu zone={zone} on:done={menuActionDone} selectedKeys={selectedKeys}/>
   </div>
 
