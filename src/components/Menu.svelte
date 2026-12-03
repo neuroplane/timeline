@@ -39,7 +39,7 @@
             <div class="pb-2 text-xs">Инструкторы:</div>
             {#each zone.tags.filter(t => !t.label.startsWith('_')) as tag}
                 <div class="pb-1">
-                    <Checkbox bind:checked={tagsCheckBoxes[tag.id]} on:change={(e)=>handleTagChange(tag,e.target)}>{tag.label}</Checkbox>
+                    <Checkbox disabled={selectedHasDifferentTags} bind:checked={tagsCheckBoxes[tag.id]} on:change={(e)=>handleTagChange(tag,e.target)}>{tag.label}</Checkbox>
                 </div>
             {/each}
         </div>
@@ -205,7 +205,9 @@
 
     setValueToSelectedSlots('comment', comment)
 
-    setValueToSelectedSlots('tags', selectedTags)
+    if (!selectedHasDifferentTags) {
+      setValueToSelectedSlots('tags', selectedTags)
+    }
 
     const fixed = normalizeSlots($slotsInfo)
     if (fixed.length) console.warn('[slots] normalized after apply', fixed)

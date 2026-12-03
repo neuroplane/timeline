@@ -34,7 +34,9 @@
     {#if selectedZone}
         <div class="flex mb-2 gap-2">
             {#each selectedZone.types.filter(t => !t.label.startsWith('_')) as type}
-                <Badge color="dark" border style="background-color: {type.color}; color: #fff">{type.label}</Badge>
+                <a href={undefined} on:click={()=>toggleTypeFilter(type)} class="cursor-pointer">
+                    <Badge color="dark" border style="background-color: {type.color}; color: #fff; {typeFilter.length && !typeFilter.includes(type.id) ? 'opacity:0.35' : ''}">{type.label}</Badge>
+                </a>
             {/each}
         </div>
         <div class="flex  mt-2 gap-2 items-center" style="zoom: 0.8;">
@@ -48,7 +50,7 @@
 
         {#if $settings.daysCount}
             {#key renderKey}
-                <CanvasTimeline zone={selectedZone} fromDate={minDate} selectedTag={selectedTag} daysCount={$settings.daysCount} slotSizeX={$settings.slotSizeX} slotSizeY={$settings.slotSizeY} bind:reset={resetSelection}/>
+                <CanvasTimeline zone={selectedZone} fromDate={minDate} selectedTag={selectedTag} typeFilter={typeFilter} daysCount={$settings.daysCount} slotSizeX={$settings.slotSizeX} slotSizeY={$settings.slotSizeY} bind:reset={resetSelection}/>
             {/key}
         {/if}
 
@@ -86,7 +88,7 @@
   import SettingsMenu from "./SettingsMenu.svelte";
 
 
-  $: renderKey = JSON.stringify(selectedZone) + minDate + JSON.stringify(selectedTag) + JSON.stringify($settings)
+  $: renderKey = JSON.stringify(selectedZone) + minDate + JSON.stringify(selectedTag) + JSON.stringify(typeFilter) + JSON.stringify($settings)
 
 
   let defaultModal = false
@@ -97,6 +99,14 @@
   let resetSelection;
   let savedToast = false
 
+
+  let typeFilter = []
+
+  function toggleTypeFilter(type) {
+    typeFilter = typeFilter.includes(type.id)
+        ? typeFilter.filter(t => t !== type.id)
+        : [...typeFilter, type.id]
+  }
 
   function handleTagClick(tag) {
     if (selectedTag === tag) {

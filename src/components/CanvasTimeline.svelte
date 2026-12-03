@@ -45,6 +45,7 @@
   }
 
   export let selectedTag;
+  export let typeFilter = [];
 
 
   let menuPosition = {x: -1000, y: -1000};
@@ -576,6 +577,10 @@
             ctx.globalAlpha = 1
           }
         }
+      }
+
+      if (typeFilter.length && (!info.type || !typeFilter.includes(info.type))) {
+        ctx.globalAlpha = Math.min(ctx.globalAlpha, 0.2)
       }
 
       ctx.strokeStyle = defaultSlotBorderColor;
