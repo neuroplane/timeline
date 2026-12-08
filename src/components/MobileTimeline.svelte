@@ -124,7 +124,7 @@
       {#each blocks as b}
         {#if b.color}
           <div class="absolute left-10 right-0 text-[9px] leading-none text-white px-1 overflow-hidden flex items-center"
-               style="top:{b.top}px; height:{b.height}px; background:{b.color}; {b.dim ? 'opacity:0.25' : ''}">
+               style="top:{b.top}px; height:{b.height}px; background:{b.color}; border-bottom:1px solid rgba(255,255,255,0.2); {b.dim ? 'opacity:0.25' : ''}">
             <span class="truncate"><span class="font-medium">{b.typeLabel}</span> {b.from}–{b.to}</span>
           </div>
         {/if}
