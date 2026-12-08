@@ -92,11 +92,12 @@
       const integrityIssues = validateSlots($slotsInfo)
       if (integrityIssues.length) console.warn(`[slots] ${integrityIssues.length} integrity issues`, integrityIssues)
 
-      days = []
+      const built = []
       for (let i = 0; i < 7; i++) {
         const d = new Date(startDate.getTime() + i * 24 * 60 * 60 * 1000)
-        days.push({date: getDateString(d), name: dayNames[d.getDay()], num: d.getDate()})
+        built.push({date: getDateString(d), name: dayNames[d.getDay()], num: d.getDate()})
       }
+      days = built
     })
   })
 </script>
@@ -104,7 +105,7 @@
 <main class="px-2 pb-4">
   <div class="flex gap-1 mb-2 sticky top-0 bg-white z-10 py-1">
     {#each days as d, i}
-      <button class="flex-1 text-center rounded border py-1 text-xs {i === dayIndex ? 'bg-primary-700 text-white border-primary-700' : 'border-gray-300'}"
+      <button class="flex-1 text-center rounded border py-1 text-xs {i === dayIndex ? 'bg-primary-700 text-white border-primary-700' : 'border-gray-300 text-gray-900 bg-white'}"
               on:click={()=>dayIndex = i}>
         <div>{d.name}</div>
         <div class="font-bold">{d.num}</div>
