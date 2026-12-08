@@ -115,17 +115,17 @@
 
   {#if day}
     <div class="text-sm font-medium mb-1">{day.date}</div>
-    <div class="relative border border-gray-200" style="height:{hourHeight}px">
+    <div class="relative" style="height:{hourHeight}px">
       {#each Array(END_HOUR - START_HOUR) as _, h}
-        <div class="absolute w-full border-t border-gray-200" style="top:{h * hourH}px">
-          <span class="text-[10px] text-gray-400 pl-1">{(START_HOUR + h).toString().padStart(2, '0')}:00</span>
+        <div class="absolute w-full" style="top:{h * hourH}px">
+          <span class="text-[9px] text-gray-400 pl-1">{(START_HOUR + h).toString().padStart(2, '0')}:00</span>
         </div>
       {/each}
       {#each blocks as b}
         {#if b.color}
-          <div class="absolute left-10 right-1 rounded-sm text-[10px] leading-tight text-white px-1 overflow-hidden border border-gray-400"
+          <div class="absolute left-10 right-1 rounded-sm text-[9px] leading-none text-white px-1 overflow-hidden flex items-center"
                style="top:{b.top}px; height:{b.height}px; background:{b.color}; {b.dim ? 'opacity:0.25' : ''}">
-            <span class="font-medium">{b.typeLabel}</span> {b.from}–{b.to}
+            <span class="truncate"><span class="font-medium">{b.typeLabel}</span> {b.from}–{b.to}</span>
           </div>
         {/if}
       {/each}
