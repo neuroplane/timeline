@@ -5,7 +5,7 @@
     </Toast>
 
 
-    <div class="flex mb-2 gap-2 items-center">
+    <div class="flex mb-2 gap-2 items-center flex-wrap">
         <div class="w-max-20">
             <Select size="sm" class="py-1 text-sm" style="height:34px" items={$zones.map(a=>({value:a.id, name:a.label}))} on:change={handleZoneChange} bind:value={zoneSwitch.current}/>
         </div>
@@ -24,7 +24,7 @@
         <div class="w-max-20">
             <Button size="xs" outline on:click={()=>exportModal=true}>Экспорт</Button>
         </div>
-        <div class="ml-4 text-xs text-gray-500">
+        <div class="ml-4 text-xs text-gray-500 hidden md:block">
             hint: для выбора нескольких слотов — выделите область удерживайте кнопку мыши
         </div>
         <div class="ml-4 text-xs text-gray-500 flex flex-grow justify-end">
@@ -32,14 +32,14 @@
         </div>
     </div>
     {#if selectedZone}
-        <div class="flex mb-2 gap-2">
+        <div class="flex mb-2 gap-2 flex-wrap">
             {#each selectedZone.types.filter(t => !t.label.startsWith('_')) as type}
                 <a href={undefined} on:click={()=>toggleTypeFilter(type)} class="cursor-pointer">
                     <Badge color="dark" border style="background-color: {type.color}; color: #fff; {typeFilter.length && !typeFilter.includes(type.id) ? 'opacity:0.35' : ''}">{type.label}</Badge>
                 </a>
             {/each}
         </div>
-        <div class="flex  mt-2 gap-2 items-center" style="zoom: 0.8;">
+        <div class="flex mt-2 gap-2 items-center flex-wrap" style="zoom: 0.8;">
 
             {#each selectedZone.tags.filter(t => !t.label.startsWith('_')) as tag}
                 <a href={undefined} on:click={()=>handleTagClick(tag)} class="cursor-pointer">

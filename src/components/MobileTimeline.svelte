@@ -121,9 +121,9 @@
         </div>
       {/each}
       {#each blocks as b}
-        <div class="absolute left-10 right-1 rounded-sm text-[10px] leading-tight text-white px-1 overflow-hidden border border-gray-400"
-             style="top:{b.top}px; height:{b.height}px; background:{b.color || '#e5e7eb'}; {b.dim ? 'opacity:0.25' : ''}">
-          {#if b.color}<span class="font-medium">{b.typeLabel}</span> {/if}{b.from}–{b.to}
+        <div class="absolute left-10 right-1 rounded-sm text-[10px] leading-tight text-white px-1 overflow-hidden {b.color ? 'border border-gray-400' : 'border-b border-gray-200'}"
+             style="top:{b.top}px; height:{b.height}px; background:{b.color || '#f9fafb'}; {b.dim ? 'opacity:0.25' : ''}">
+          {#if b.color}<span class="font-medium">{b.typeLabel}</span> {b.from}–{b.to}{/if}
         </div>
       {/each}
     </div>
