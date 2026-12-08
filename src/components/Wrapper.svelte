@@ -50,7 +50,11 @@
 
         {#if $settings.daysCount}
             {#key renderKey}
-                <CanvasTimeline zone={selectedZone} fromDate={minDate} selectedTag={selectedTag} typeFilter={typeFilter} daysCount={$settings.daysCount} slotSizeX={$settings.slotSizeX} slotSizeY={$settings.slotSizeY} bind:reset={resetSelection}/>
+                {#if isMobile}
+                    <MobileTimeline zone={selectedZone} fromDate={minDate} selectedTag={selectedTag} typeFilter={typeFilter}/>
+                {:else}
+                    <CanvasTimeline zone={selectedZone} fromDate={minDate} selectedTag={selectedTag} typeFilter={typeFilter} daysCount={$settings.daysCount} slotSizeX={$settings.slotSizeX} slotSizeY={$settings.slotSizeY} bind:reset={resetSelection}/>
+                {/if}
             {/key}
         {/if}
 
@@ -80,6 +84,7 @@
 <script>
   import {Badge, Button, Input, Modal, Select, Toast} from "flowbite-svelte";
   import CanvasTimeline from "./CanvasTimeline.svelte";
+  import MobileTimeline from "./MobileTimeline.svelte";
   import {hasChanges, slotsInfo, zones, settings} from "../lib/MainStore.js";
   import {apiService} from "../lib/api.js";
   import {normalizeSlots} from "../lib/mergeIntegrity.js";
@@ -99,6 +104,8 @@
   let resetSelection;
   let savedToast = false
 
+
+  const isMobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768
 
   let typeFilter = []
 
