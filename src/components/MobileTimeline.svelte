@@ -69,7 +69,7 @@
       out.push({
         key,
         top: (minute - START_HOUR * 60) / 60 * hourH,
-        height: Math.max(info.length * SPOT_DURATION / 60 * hourH - 1, 12),
+        height: Math.max(info.length * SPOT_DURATION / 60 * hourH, 12),
         from: `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`,
         to: endTime(info),
         color: type?.color,
@@ -123,7 +123,7 @@
       {/each}
       {#each blocks as b}
         {#if b.color}
-          <div class="absolute left-10 right-1 rounded-sm text-[9px] leading-none text-white px-1 overflow-hidden flex items-center"
+          <div class="absolute left-10 right-0 text-[9px] leading-none text-white px-1 overflow-hidden flex items-center"
                style="top:{b.top}px; height:{b.height}px; background:{b.color}; {b.dim ? 'opacity:0.25' : ''}">
             <span class="truncate"><span class="font-medium">{b.typeLabel}</span> {b.from}–{b.to}</span>
           </div>
